@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Peça Agora</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: black;
+            font-family: Arial, sans-serif;
+            color: #f5d390;
+        }
+
+        /* Fundo com logo */
+        .fundo {
+            background-image: url('logo-leao.png'); /* TROQUE AQUI */
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 550px;
+            opacity: 0.08;
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        .container {
+            padding: 15px 30px 40px;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 40px;
+            letter-spacing: 3px;
+        }
+
+        h2 {
+            border-bottom: 2px solid #f5d390;
+            padding-bottom: 5px;
+            margin-top: 30px;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+        }
+
+        .item label {
+            flex: 1;
+        }
+
+        input[type="number"] {
+            width: 60px;
+            padding: 5px;
+            border: none;
+            background: #2a2a2a;
+            color: #f5d390;
+            text-align: center;
+            border-radius: 5px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 18px;
+            font-size: 22px;
+            font-weight: bold;
+            background: #f5d390;
+            color: black;
+            border-radius: 10px;
+            margin-top: 35px;
+            text-decoration: none;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #ffe2a9;
+            box-shadow: 0 0 25px rgba(255, 231, 180, 0.7);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="fundo"></div>
+
+<div class="container">
+
+    <h1>Peça</h1>
+
+    <!-- Entradas -->
+    <h2>Entradas</h2>
+    <div class="item">
+        <label>Bruschetta – R$18</label>
+        <input type="number" min="0" value="0" data-preco="18" class="qtd">
+    </div>
+    <div class="item">
+        <label>Bolinho de Bacalhau – R$25</label>
+        <input type="number" min="0" value="0" data-preco="25" class="qtd">
+    </div>
+    <div class="item">
+        <label>Salada verde – R$15</label>
+        <input type="number" min="0" value="0" data-preco="15" class="qtd">
+    </div>
+    
+
+    <!-- Principais -->
+    <h2>Pratos Principais</h2>
+    <div class="item">
+        <label>Costela Assada – R$48</label>
+        <input type="number" min="0" value="0" data-preco="48" class="qtd">
+    </div>
+    <div class="item">
+        <label>Risoto de Camarão – R$55</label>
+        <input type="number" min="0" value="0" data-preco="55" class="qtd">
+    </div>
+    <div class="item">
+        <label>Frango grelhado - R$32</label>
+        <input type="number" min="0" value="0" data-preco="32" class="qtd">
+    </div>
+
+    <!-- Lanches -->
+    <h2>Lanches</h2>
+    <div class="item">
+        <label>Hambúrguer Gourmet – R$26</label>
+        <input type="number" min="0" value="0" data-preco="26" class="qtd">
+    </div>
+    <div class="item">
+        <label>Wrap de Frango – R$18</label>
+        <input type="number" min="0" value="0" data-preco="15" class="qtd">
+    </div>
+    <div class="item">
+        <label>Batata rustica - R$15</label>
+        <input type="number" min="0" value="0" data-preco="18" class="qtd">
+    </div>
+
+    <!-- Bebidas -->
+    <h2>Bebidas</h2>
+    <div class="item">
+        <label>Refrigerante – R$6</label>
+        <input type="number" min="0" value="0" data-preco="6" class="qtd">
+    </div>
+    <div class="item">
+        <label>Suco Natural – R$10</label>
+        <input type="number" min="0" value="0" data-preco="10" class="qtd">
+    </div>
+    <div class="item">
+        <label>Água - 4</label>
+        <input type="number" min="0" value="0" data-preco="4" class="qtd">
+    </div>
+
+<!-- Sobremesas -->
+    <h2>Sobremesas</h2>
+    <div class="item">
+        <label>Brownie – R$12</label>
+        <input type="number" min="0" value="0" data-preco="12" class="qtd">
+    </div>
+    <div class="item">
+        <label>Mousse de Chocolate - 10</label>
+        <input type="number" min="0" value="0" data-preco="10" class="qtd">
+    </div>
+    <div class="item">
+        <label>Sorvete Artesanal - 14</label>
+        <input type="number" min="0" value="0" data-preco="14" class="qtd">
+    </div>
+
+   <!-- FORMULÁRIO DO CLIENTE -->
+    <h2>Informações do Cliente</h2>
+
+    <label>Endereço Completo:</label>
+    <input type="text" id="endereco" placeholder="Rua, número, bairro...">
+
+    <label>Forma de Pagamento:</label>
+    <select id="pagamento">
+        <option value="">Selecionar...</option>
+        <option>Pix</option>
+        <option>Cartão de Crédito</option>
+        <option>Cartão de Débito</option>
+        <option>Dinheiro</option>
+    </select>
+
+    <label>Observações:</label>
+    <textarea id="obs" rows="3" placeholder="Ex: Tirar cebola, ponto da carne..."></textarea>
+
+    <!-- Botão -->
+    <a href="#" class="btn" onclick="finalizarPedido()">Finalizar Pedido</a>
+
+    <!-- Resultado -->
+    <div id="resultado"></div>
+
+</div>
+
+<script>
+function finalizarPedido() {
+
+    let caixa = document.getElementById("resultado");
+    let endereco = document.getElementById("endereco").value;
+    let pagamento = document.getElementById("pagamento").value;
+    let obs = document.getElementById("obs").value;
+
+    if (endereco === "" || pagamento === "") {
+        alert("Por favor, preencha o endereço e a forma de pagamento.");
+        return;
+    }
+
+    let itens = document.querySelectorAll('.qtd');
+    let total = 0;
+
+    itens.forEach(i => {
+        let qtd = parseInt(i.value);
+        let preco = parseFloat(i.getAttribute('data-preco'));
+        if (qtd > 0) total += qtd * preco;
+    });
+
+    caixa.style.display = "block";
+
+    caixa.innerHTML = `
+        <strong>Total do Pedido:</strong><br>
+        <h2>R$ ${total.toFixed(2)}</h2>
+        <p><strong>Endereço informado:</strong><br>${endereco}</p>
+        <p><strong>Forma de pagamento:</strong><br>${pagamento}</p>
+        <p><strong>Observações:</strong><br>${obs || "Nenhuma"}</p>
+        <br>
+        <p style="font-size:22px">✨ Obrigado por confiar no nosso sabor!<br>
+        Preparamos tudo com muito carinho para você 💛🦁</p>
+    `;
+}
+</script>
+
+</body>
+</html>
